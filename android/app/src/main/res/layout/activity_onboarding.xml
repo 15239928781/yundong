@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical"
+    android:padding="28dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
+        android:text="跃动"
+        android:textColor="@color/dark_green"
+        android:textSize="36sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="用手机记录跑步、步行、骑行和徒步。户外运动需要定位来计算距离和轨迹；室内跑步可以在没有定位时使用。心率没有真实来源时显示 --，不会生成虚假数值。"
+        android:textColor="@color/muted"
+        android:textSize="16sp"
+        android:lineSpacingExtra="4dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_card"
+        android:padding="18dp"
+        android:text="记录默认保存在手机本地。之后可在设置里填写电脑后端地址，同一 Wi-Fi 下再同步到 MySQL。未联网时也可以完成一次运动。"
+        android:textColor="@color/text"
+        android:textSize="15sp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/btnEnter"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@drawable/bg_lime_btn"
+        android:gravity="center"
+        android:text="开始使用"
+        android:textColor="@color/dark_green"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+</LinearLayout>

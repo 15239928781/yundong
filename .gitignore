@@ -1,0 +1,27 @@
+# Build
+**/target/
+**/build/
+**/.gradle/
+**/.idea/
+**/*.iml
+**/local.properties
+**/.cxx/
+**/captures/
+*.apk
+!dist/*.apk
+*.ap_
+*.aab
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets and local config
+backend/application-local.properties
+.env
+*.log
+
+# Android
+android/.gradle/
+android/app/release/
+android/app/debug/

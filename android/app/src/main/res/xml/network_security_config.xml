@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- 本地调试允许手机通过 HTTP 访问同一 Wi-Fi 下的电脑后端。 -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
