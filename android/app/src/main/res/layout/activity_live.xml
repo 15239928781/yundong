@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dark_bg">
+
+    <LinearLayout
+        android:id="@+id/panelRunning"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvLiveStatus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/lime"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvLiveGps"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/lime" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSimBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_dark_card"
+            android:padding="8dp"
+            android:text="模拟定位调试中，轨迹不是真实 GPS"
+            android:textColor="@color/lime"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvDuration"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:text="00:00"
+            android:textColor="@color/white"
+            android:textSize="56sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="运动时长"
+            android:textColor="@color/dark_muted" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dark_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="距离"
+                    android:textColor="@color/dark_muted" />
+
+                <TextView
+                    android:id="@+id/tvDistance"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0.00"
+                    android:textColor="@color/lime"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dark_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/tvPaceLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="实时配速"
+                    android:textColor="@color/dark_muted" />
+
+                <TextView
+                    android:id="@+id/tvPace"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="--"
+                    android:textColor="@color/white"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvHeart"
+                android:layout_width="0dp"
+                android:layout_height="72dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dark_card"
+                android:gravity="center"
+                android:text="心率\n--"
+                android:textColor="@color/white" />
+
+            <TextView
+                android:id="@+id/tvKcal"
+                android:layout_width="0dp"
+                android:layout_height="72dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dark_card"
+                android:gravity="center"
+                android:text="消耗\n0"
+                android:textColor="@color/white" />
+
+            <TextView
+                android:id="@+id/tvCadence"
+                android:layout_width="0dp"
+                android:layout_height="72dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dark_card"
+                android:gravity="center"
+                android:text="步频\n--"
+                android:textColor="@color/white" />
+        </LinearLayout>
+
+        <com.yuedong.app.ui.widget.RouteMapView
+            android:id="@+id/liveMap"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="12dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnLock"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:background="@drawable/bg_dark_card"
+                android:gravity="center"
+                android:text="锁定"
+                android:textColor="@color/white" />
+
+            <TextView
+                android:id="@+id/btnPause"
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:background="@drawable/bg_circle_lime"
+                android:gravity="center"
+                android:text="暂停"
+                android:textColor="@color/dark_green"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnMap"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:background="@drawable/bg_dark_card"
+                android:gravity="center"
+                android:text="地图"
+                android:textColor="@color/white" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/panelPaused"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvPausedStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#F0C14A"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvPausedDuration"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:textColor="@color/white"
+            android:textSize="56sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvPausedMeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="@color/dark_muted" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_dark_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView android:id="@+id/tvPauseDistance" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:textColor="@color/white" />
+            <TextView android:id="@+id/tvPausePace" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:textColor="@color/white" />
+            <TextView android:id="@+id/tvPauseHeart" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:text="平均心率    --" android:textColor="@color/white" />
+            <TextView android:id="@+id/tvPauseKcal" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:textColor="@color/white" />
+            <TextView android:id="@+id/tvPauseClimb" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:textColor="@color/white" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:text="长按「结束」1.5 秒以结束运动，防止误触"
+            android:textColor="@color/dark_muted" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnResume"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_marginEnd="36dp"
+                android:background="@drawable/bg_circle_lime"
+                android:gravity="center"
+                android:text="继续"
+                android:textColor="@color/dark_green"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnFinish"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:background="@drawable/bg_circle_danger"
+                android:gravity="center"
+                android:text="长按结束"
+                android:textColor="@color/white"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvCountdown"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#CC101612"
+        android:gravity="center"
+        android:text="3"
+        android:textColor="@color/lime"
+        android:textSize="88sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/panelLock"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#E6101612"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="屏幕已锁定"
+            android:textColor="@color/white"
+            android:textSize="22sp" />
+
+        <TextView
+            android:id="@+id/btnUnlock"
+            android:layout_width="160dp"
+            android:layout_height="56dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_lime_btn"
+            android:gravity="center"
+            android:text="长按解锁"
+            android:textColor="@color/dark_green"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>
